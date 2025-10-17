@@ -1,0 +1,22 @@
+# Gradle cache e build
+.gradle/
+build/
+
+# IDEs
+*.iml
+.idea/
+.vscode/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Logs
+*.log
+
+# Temporários
+*.swp
+*.DS_Store
+*.tmp
+Thumbs.db

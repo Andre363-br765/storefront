@@ -1,0 +1,40 @@
+services:
+  storefrontapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: storefront-app
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-AppGuest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-senhaforte}
+    ports:
+      - "${APP_PORT:-8081}:8081"
+      - "${DEBUG_PORT:-5005}:5005"
+    volumes:
+      - ./src:/storefront/src
+      - ./start-dev.sh:/storefront/start-dev.sh
+    networks:
+      - ecommerce-net
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-AppGuest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-senhaforte}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - ecommerce-net
+
+networks:
+  ecommerce-net:
+    driver: bridge
